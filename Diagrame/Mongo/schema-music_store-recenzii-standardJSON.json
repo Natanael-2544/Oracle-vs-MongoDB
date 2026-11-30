@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "Comentariu",
+    "Data_Recenzie",
+    "ID_Client",
+    "ID_Produs",
+    "ID_Recenzie",
+    "Rating"
+  ],
+  "properties": {
+    "_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "Comentariu": {
+      "type": "string"
+    },
+    "Data_Recenzie": {
+      "$ref": "#/$defs/Date"
+    },
+    "ID_Client": {
+      "type": "integer"
+    },
+    "ID_Produs": {
+      "type": "integer"
+    },
+    "ID_Recenzie": {
+      "type": "integer"
+    },
+    "Rating": {
+      "type": "integer"
+    }
+  },
+  "$defs": {
+    "ObjectId": {
+      "type": "object",
+      "properties": {
+        "$oid": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{24}$"
+        }
+      },
+      "required": [
+        "$oid"
+      ],
+      "additionalProperties": false
+    },
+    "Date": {
+      "type": "object",
+      "properties": {
+        "$date": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "$date"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

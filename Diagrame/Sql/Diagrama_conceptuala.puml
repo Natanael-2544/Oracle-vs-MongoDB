@@ -1,0 +1,143 @@
+@startuml
+left to right direction
+skinparam roundcorner 5
+skinparam Linetype ortho
+
+' --- ENTITĂȚI ---
+
+entity "Categorii" as Categorii {
+  * **ID_Categorie : PK**
+}
+
+entity "Produse" as Produse {
+  * **ID_Produs : PK**
+  --
+  # ID_Categorie : FK
+  # ID_Furnizor : FK
+}
+
+entity "Furnizori" as Furnizori {
+  * **ID_Furnizor : PK**
+  --
+  # ID_Locatie : FK
+}
+
+entity "Produse_Promotii" as Produse_Promotii {
+  * **ID_Produs : PK, FK**
+  * **ID_Promotie : PK, FK**
+}
+
+entity "Locatii" as Locatii {
+  * **ID_Locatie : PK**
+}
+
+entity "Clienti" as Clienti {
+  * **ID_Client : PK**
+}
+
+entity "Recenzii" as Recenzii {
+  * **ID_Recenzie : PK**
+  --
+  # ID_Client : FK
+  # ID_Produs : FK
+}
+
+entity "Comenzi" as Comenzi {
+  * **ID_Comanda : PK**
+  --
+  # ID_Client : FK
+  # ID_Angajat : FK
+}
+
+entity "Detalii_Comanda" as Detalii_Comanda {
+*  **ID_Comanda : PK, FK**
+*  **ID_Produs : PK, FK**
+}
+
+entity "Promotii" as Promotii {
+  * **ID_Promotie : PK**
+}
+
+
+entity "Favorite" as Favorite {
+  * **ID_Client : PK, FK**
+  * **ID_Produs : PK, FK**
+}
+
+' --- IERARHIA ANGAJAȚI (ISA) ---
+
+entity "Angajati" as Angajati {
+  * **ID_Angajat : PK**
+  --
+  # ID_Locatie : FK
+}
+
+entity "Tehnician" as Tehnician {
+  * **ID_Angajat : PK**
+}
+
+entity "Consultant" as Consultant {
+  * **ID_Angajat : PK**
+}
+
+entity "Sofer" as Sofer {
+  * ** ID_Angajat : PK**
+}
+
+' --- OPERAȚIUNI ---
+
+entity "Livrari" as Livrari {
+  * **ID_Livrare : PK**
+  --
+  # ID_Comanda : FK
+  # ID_Angajat : FK
+  # ID_Locatie : FK
+}
+
+entity "Servicii_Reparatii" as Servicii_Reparatii {
+  * **ID_Reparatie : PK**
+  --
+  # ID_Angajat : FK
+  # ID_Produs : FK
+}
+
+
+' Relații Recenzii (M:N)
+Produse ||--o{ Recenzii
+Clienti ||--o{ Recenzii
+
+' Relații 1:M Obligatorii (PK -> FK)
+Categorii ||--|{ Produse
+Furnizori ||--|{ Produse
+Locatii ||--o{ Furnizori
+Locatii ||--o{Comenzi
+
+' Relație conceptuală M:N (opțională - derivată)
+Produse ||--o{ Detalii_Comanda
+Comenzi ||--|{ Detalii_Comanda
+
+' Relații 1:M Opționale
+Locatii ||--o{ Livrari
+Clienti ||--o{ Comenzi
+Consultant ||--o{ Comenzi
+
+' Relație conceptuală M:N între Produse și Clienți
+Produse ||--o{ Favorite
+Clienti ||--o{ Favorite
+
+'Relatii produse - promotii'
+Produse ||--o{ Produse_Promotii
+Promotii ||--|{ Produse_Promotii
+
+' Relațiile ISA (1:1 de moștenire - subtipurile preiau FK de la părinte)
+Angajati ||--o| Tehnician
+Angajati ||--o| Consultant
+Angajati ||--o| Sofer
+
+' Operațiuni specifice (Task-uri și servicii)
+Tehnician ||--o{ Servicii_Reparatii
+Produse ||--o{ Servicii_Reparatii
+Sofer ||--o{ Livrari
+Comenzi ||--o| Livrari
+
+@enduml

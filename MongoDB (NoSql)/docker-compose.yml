@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  some-mongo:
+    container_name: some-mongo
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    networks:
+      - awbd
+    volumes:
+      - ./mongo/data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: music_store
+
+networks:
+  awbd:
+    name: awbd
+    driver: bridge

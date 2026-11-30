@@ -1,0 +1,78 @@
+erDiagram
+    PRODUSE {
+        int ID_Produs PK
+        string Nume_Produs
+        float Pret
+        int Stoc
+        int ID_Categorie FK
+        int ID_Furnizor FK
+        array promotii "Embedded [ID_Promotie, Nume_Promotie, Discount_Procent, Data_Inceput, Data_Sfarsit]"
+    }
+
+    CLIENTI {
+        int ID_Client PK
+        string Nume
+        string Prenume
+        string Email
+        string Telefon
+        array favorite "Embedded [ID_Produs, Data_Adaugare]"
+    }
+
+    COMENZI {
+        int ID_Comanda PK
+        date Data_Comanda
+        int ID_Client FK
+        int ID_Angajat FK
+        int ID_Locatie FK
+        array detalii_comanda "Embedded [ID_Produs, Cantitate, Pret_Unitar]"
+        object livrare "Embedded [ID_Livrare, ID_Angajat, ID_Locatie, Data_Livrare, Status]"
+    }
+
+    LOCATII {
+        int ID_Locatie PK
+        string Nume_Locatie
+        string Adresa
+        string Oras
+        string Tara
+    }
+
+    CATEGORII {
+        int ID_Categorie PK
+        string Nume_Categorie
+    }
+
+    FURNIZORI {
+        int ID_Furnizor PK
+        string Nume_Furnizor
+        string Contact
+        int ID_Locatie FK
+    }
+
+    ANGAJATI {
+        int ID_Angajat PK
+        string Nume
+        string Prenume
+        string Tip_Angajat
+        string Specializare "Optional (Tehnician)"
+        string Expertiza_Instrumente "Optional (Consultant)"
+        string Nr_Permis "Optional (Sofer)"
+    }
+
+    RECENZII {
+        int ID_Recenzie PK
+        int ID_Client FK
+        int ID_Produs FK
+        int Rating
+        string Comentariu
+        date Data_Recenzie
+    }
+
+    SERVICII_REPARATII {
+        int ID_Reparatie PK
+        int ID_Angajat FK
+        int ID_Produs FK
+        string Descriere_Problema
+        float Cost_Reparatie
+        string Status_Reparatie
+        date Data_Inregistrare
+    }

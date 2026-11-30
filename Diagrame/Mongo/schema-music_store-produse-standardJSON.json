@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "ID_Categorie",
+    "ID_Furnizor",
+    "ID_Produs",
+    "Nume_Produs",
+    "Pret",
+    "promotii",
+    "Stoc"
+  ],
+  "properties": {
+    "_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "ID_Categorie": {
+      "type": "integer"
+    },
+    "ID_Furnizor": {
+      "type": "integer"
+    },
+    "ID_Produs": {
+      "type": "integer"
+    },
+    "Nume_Produs": {
+      "type": "string"
+    },
+    "Pret": {
+      "type": "integer"
+    },
+    "promotii": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "Data_Inceput",
+          "Data_Sfarsit",
+          "Discount_Procent",
+          "ID_Promotie",
+          "Nume_Promotie"
+        ],
+        "properties": {
+          "Data_Inceput": {
+            "$ref": "#/$defs/Date"
+          },
+          "Data_Sfarsit": {
+            "$ref": "#/$defs/Date"
+          },
+          "Discount_Procent": {
+            "type": "integer"
+          },
+          "ID_Promotie": {
+            "type": "integer"
+          },
+          "Nume_Promotie": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Stoc": {
+      "type": "integer"
+    }
+  },
+  "$defs": {
+    "ObjectId": {
+      "type": "object",
+      "properties": {
+        "$oid": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{24}$"
+        }
+      },
+      "required": [
+        "$oid"
+      ],
+      "additionalProperties": false
+    },
+    "Date": {
+      "type": "object",
+      "properties": {
+        "$date": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "$date"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

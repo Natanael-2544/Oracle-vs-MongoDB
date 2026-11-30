@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "Email",
+    "favorite",
+    "ID_Client",
+    "Nume",
+    "Prenume",
+    "Telefon"
+  ],
+  "properties": {
+    "_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "Email": {
+      "type": "string"
+    },
+    "favorite": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "Data_Adaugare",
+          "ID_Produs"
+        ],
+        "properties": {
+          "Data_Adaugare": {
+            "$ref": "#/$defs/Date"
+          },
+          "ID_Produs": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "ID_Client": {
+      "type": "integer"
+    },
+    "Nume": {
+      "type": "string"
+    },
+    "Prenume": {
+      "type": "string"
+    },
+    "Telefon": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "ObjectId": {
+      "type": "object",
+      "properties": {
+        "$oid": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{24}$"
+        }
+      },
+      "required": [
+        "$oid"
+      ],
+      "additionalProperties": false
+    },
+    "Date": {
+      "type": "object",
+      "properties": {
+        "$date": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "$date"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

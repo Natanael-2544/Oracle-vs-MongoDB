@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "Cost_Reparatie",
+    "Data_Inregistrare",
+    "Descriere_Problema",
+    "ID_Angajat",
+    "ID_Produs",
+    "ID_Reparatie",
+    "Status_Reparatie"
+  ],
+  "properties": {
+    "_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "Cost_Reparatie": {
+      "type": "integer"
+    },
+    "Data_Inregistrare": {
+      "$ref": "#/$defs/Date"
+    },
+    "Descriere_Problema": {
+      "type": "string"
+    },
+    "ID_Angajat": {
+      "type": "integer"
+    },
+    "ID_Produs": {
+      "type": "integer"
+    },
+    "ID_Reparatie": {
+      "type": "integer"
+    },
+    "Status_Reparatie": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "ObjectId": {
+      "type": "object",
+      "properties": {
+        "$oid": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{24}$"
+        }
+      },
+      "required": [
+        "$oid"
+      ],
+      "additionalProperties": false
+    },
+    "Date": {
+      "type": "object",
+      "properties": {
+        "$date": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "$date"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

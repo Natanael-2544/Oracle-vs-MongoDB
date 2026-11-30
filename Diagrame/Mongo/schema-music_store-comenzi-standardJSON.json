@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "Data_Comanda",
+    "detalii_comanda",
+    "ID_Angajat",
+    "ID_Client",
+    "ID_Comanda",
+    "ID_Locatie",
+    "livrare"
+  ],
+  "properties": {
+    "_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "Data_Comanda": {
+      "$ref": "#/$defs/Date"
+    },
+    "detalii_comanda": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "Cantitate",
+          "ID_Produs",
+          "Pret_Unitar"
+        ],
+        "properties": {
+          "Cantitate": {
+            "type": "integer"
+          },
+          "ID_Produs": {
+            "type": "integer"
+          },
+          "Pret_Unitar": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "ID_Angajat": {
+      "type": "integer"
+    },
+    "ID_Client": {
+      "type": "integer"
+    },
+    "ID_Comanda": {
+      "type": "integer"
+    },
+    "ID_Locatie": {
+      "type": "integer"
+    },
+    "livrare": {
+      "type": "object",
+      "required": [
+        "Data_Livrare",
+        "ID_Angajat",
+        "ID_Livrare",
+        "ID_Locatie",
+        "Status"
+      ],
+      "properties": {
+        "Data_Livrare": {
+          "$ref": "#/$defs/Date"
+        },
+        "ID_Angajat": {
+          "type": "integer"
+        },
+        "ID_Livrare": {
+          "type": "integer"
+        },
+        "ID_Locatie": {
+          "type": "integer"
+        },
+        "Status": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ObjectId": {
+      "type": "object",
+      "properties": {
+        "$oid": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{24}$"
+        }
+      },
+      "required": [
+        "$oid"
+      ],
+      "additionalProperties": false
+    },
+    "Date": {
+      "type": "object",
+      "properties": {
+        "$date": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "$date"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
