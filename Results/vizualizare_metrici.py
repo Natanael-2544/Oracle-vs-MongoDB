@@ -8,14 +8,11 @@ Created on Mon Dec 14 14:54:49 2026
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Stil vizual curat pentru graficele din raportul Word
 plt.rcParams["figure.dpi"] = 120
 plt.rcParams["axes.spines.top"] = False
 plt.rcParams["axes.spines.right"] = False
 
-# =========================================================
-# 1. DATE REALE DIN TESTELE MUSIC_STORE (Q0 - Q4)
-# =========================================================
+
 queries = [
     "Q0\n(Produse cat.)",
     "Q1\n(Rating mediu)",
@@ -24,11 +21,11 @@ queries = [
     "Q4\n(Top 3/cat.)"
 ]
 
-# Latență medie inițială (5 rulări)
+# Latenta medie (5 rulari)
 lat_init_oracle = [39.0, 50.0, 68.0, 53.0, 36.0]
 lat_init_mongo = [11.40, 10.40, 7.80, 3.60, 6.00]
 
-# Test de încărcare (20 rulări consecutive): Timp mediu (ms), Timp maxim (ms), Throughput (req/s)
+# Test de incarcare (20 rulari): Timp mediu (ms), Timp maxim (ms), Throughput (req/s)
 avg_oracle = [1.0, 2.0, 1.0, 1.5, 1.0]
 avg_mongo = [2.65, 4.10, 4.05, 3.00, 4.60]
 
@@ -41,9 +38,9 @@ tput_mongo = [377.36, 243.90, 246.91, 333.33, 217.39]
 x = np.arange(len(queries))
 width = 0.36
 
-# =========================================================
-# GRAFIC 1: TIMP MEDIU DE RĂSPUNS ȘI THROUGHPUT (20 RULĂRI)
-# =========================================================
+
+# Grafic 1: Timp mediu de răspuns și throughput (20 rulări)
+
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2))
 fig.suptitle("Evaluarea performanței sub încărcare (20 rulări) — music_store", fontsize=13, fontweight="bold")
 
@@ -89,9 +86,9 @@ plt.tight_layout()
 plt.savefig("grafic_performanta_incarcare.png", dpi=300)
 plt.show()
 
-# =========================================================
-# GRAFIC 2: LĂTENȚA INIȚIALĂ VS. TIMPUL MAXIM LA ÎNCĂRCARE
-# =========================================================
+
+#Grafic 2: Latența inițială vs. timpul maxim la încărcare
+
 fig, (ax3, ax4) = plt.subplots(1, 2, figsize=(13, 5.2))
 fig.suptitle("Latența inițială (5 rulări) și oscilația maximă la încărcare", fontsize=13, fontweight="bold")
 
@@ -135,36 +132,3 @@ plt.tight_layout()
 plt.savefig("grafic_latenta_initiala_si_max.png", dpi=300)
 plt.show()
 
-# =========================================================
-# GRAFIC 3: POZIȚIONAREA ÎN COMPROMISUL CAP VS. ACID
-# =========================================================
-cap_dims = ["Consistență (C / ACID)", "Disponibilitate (A)", "Protecție la partiționare (P)"]
-x_cap = np.arange(len(cap_dims))
-w_cap = 0.25
-
-oracle_cap = [95, 65, 85]
-mongo_maj_cap = [85, 70, 85]
-mongo_w1_cap = [55, 90, 85]
-
-fig, ax5 = plt.subplots(figsize=(9.5, 5))
-c1 = ax5.bar(x_cap - w_cap, oracle_cap, w_cap, label="Oracle SQL (ACID / consistență strictă)", color="#C74634")
-c2 = ax5.bar(x_cap, mongo_maj_cap, w_cap, label="MongoDB writeConcern: majority (CP)", color="#00684A")
-c3 = ax5.bar(x_cap + w_cap, mongo_w1_cap, w_cap, label="MongoDB writeConcern: w:1 (AP / latență mică)", color="#74C69D")
-
-ax5.set_title("Ilustrarea compromisurilor CAP vs. ACID în proiectul music_store", fontsize=12, fontweight="bold")
-ax5.set_ylabel("Nivel de prioritizare / garanție (index 0–100)")
-ax5.set_ylim(0, 112)
-ax5.set_xticks(x_cap)
-ax5.set_xticklabels(cap_dims)
-ax5.legend()
-ax5.grid(axis="y", linestyle="--", alpha=0.4)
-
-for group in (c1, c2, c3):
-    for r in group:
-        ax5.annotate(f"{r.get_height()}",
-                     xy=(r.get_x() + r.get_width() / 2, r.get_height()),
-                     xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8)
-
-plt.tight_layout()
-plt.savefig("grafic_compromis_cap_acid.png", dpi=300)
-plt.show()
