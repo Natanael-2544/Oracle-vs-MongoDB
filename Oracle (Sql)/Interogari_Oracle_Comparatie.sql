@@ -196,3 +196,8 @@ BEGIN
     ');
 END;
 /
+
+
+
+
+SELECT banner FROM v$version;
