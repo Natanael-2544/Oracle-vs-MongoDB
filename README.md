@@ -6,6 +6,9 @@ Proiectul urmărește proiectarea, implementarea și compararea a două soluții
 
 Scopul este evidențierea diferențelor dintre modelul relațional și cel NoSQL din perspectiva structurii datelor, operațiilor de interogare, tranzacțiilor, performanței și posibilităților de scalare.
 
+> [!NOTE]
+> Documentația detaliată a proiectului, incluzând etapele de proiectare și implementare, explicațiile tehnice, experimentele realizate și analiza rezultatelor, poate fi consultată în [documentul PDF al proiectului](Proiect%20BDNV_Ghiura_Natanael_311.pdf).
+
 ## 2. Tehnologii utilizate
 
 - **Oracle Database 21c Express Edition** – implementarea bazei de date relaționale.
