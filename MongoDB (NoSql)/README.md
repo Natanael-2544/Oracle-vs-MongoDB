@@ -1,54 +1,194 @@
-# Exemple de utilizare MongoDB
+# Oracle SQL vs MongoDB NoSQL – Music Store
 
-## Utilizare Docker
+## 1. Descrierea proiectului
 
-Mediul de execuție MongoDB este containerizat prin intermediul **Docker Compose**. Fișierul de configurare `docker-compose.yml` se află în directorul `mongo-init/` și definește două servicii:
+Proiectul urmărește proiectarea, implementarea și compararea a două soluții de gestiune a bazelor de date pentru o aplicație de tip magazin de instrumente muzicale (*Music Store*): o bază de date relațională, realizată în Oracle SQL, și o bază de date documentară, realizată în MongoDB.
 
-- **`mongo_test`** — instanța principală MongoDB, accesibilă pe portul `27017`. La pornire, execută scriptul `mongo-init/mongo-test/init-db.d/seed.js`, care creează utilizatorul `umovies` cu drepturi de citire/scriere asupra bazei de date `moviesdb`.
+Scopul este evidențierea diferențelor dintre modelul relațional și cel NoSQL din perspectiva structurii datelor, operațiilor de interogare, tranzacțiilor, performanței și posibilităților de scalare.
 
-- **`mongo_seed`** — serviciu auxiliar care importă datele inițiale în baza de date `moviesdb`. Utilizează `mongoimport` pentru a încărca colecțiile `movies` și `comments` din fișierele JSON aflate în `mongo-init/mongo-seed/samplefiles/`.
+## 2. Tehnologii utilizate
 
-### Pornirea mediului
+- **Oracle Database 21c Express Edition** – implementarea bazei de date relaționale.
+- **MongoDB** – implementarea bazei de date documentare.
+- **Docker și Docker Compose** – rularea bazelor de date în containere.
+- **MongoDB Compass** – administrarea și inspectarea colecțiilor.
+- **MongoDB for VS Code** – executarea scripturilor MongoDB Playground.
+- **SQL / PL/SQL** – definirea structurii relaționale și interogarea datelor.
+- **JavaScript pentru MongoDB** – inserarea, actualizarea, interogarea și agregarea documentelor.
+- **Python** – utilizat pentru experimentele și analizele asociate proiectului.
+- **Git / GitHub** – versionarea și gestionarea codului sursă.
 
-```bash
-cd mongo-init
-docker-compose up
+## 3. Structura proiectului
+
+```text
+Proiect_BD_Magazin_de_instrumente/
+│
+├── Demonstratii video/
+│
+├── Diagrame/
+│   ├── Mongo/
+│   └── Sql/
+│
+├── Embeddings/
+│
+├── MongoDB (NoSql)/
+│   ├── mongo/
+│   │   ├── data/
+│   │   └── docker-compose.yml
+│   │
+│   ├── CAP_ACID.mongodb.js
+│   ├── Insert_data_mongo.mongodb.js
+│   ├── Interogari_Mongo_Comparative.mongodb.js
+│   ├── playground-1.mongodb.js
+│   ├── README.md
+│   ├── Replicare si distribuire.mongodb.js
+│   └── Schema_Mongo.mongodb.js
+│
+├── Oracle (Sql)/
+│   ├── CAP_ACID.sql
+│   ├── Creare de tabele.sql
+│   ├── Inserturi.sql
+│   ├── Interogari_Oracle_Comparative.sql
+│   ├── Isolation Levels - T1.sql
+│   ├── Isolation Levels - T2.sql
+│   └── Replicare si distribuire.sql
+│
+├── Results/
+│
+├── .gitignore
+└── documentatia proiectului
 ```
 
-Serviciul `mongo_seed` pornește automat după `mongo_test` (prin directiva `depends_on`) și populează baza de date `moviesdb` cu datele de test.
+## 4. Implementare
 
----
+### 4.1. Oracle SQL
 
-## Exemple de operații CRUD (Create, Read, Update, Delete)
+Implementarea relațională utilizează tabele distincte, relații între entități și constrângeri de integritate. Au fost definite chei primare și externe, constrângeri `CHECK`, `NOT NULL` și `UNIQUE`, precum și relații de tip unu-la-mai-mulți și mulți-la-mulți.
 
-Fișierele de tip `*.mongodb.js` sunt **MongoDB Playground** — scripturi interactive specifice extensiei [MongoDB for VS Code](https://marketplace.visualstudio.com/items?itemName=mongodb.mongodb-vscode). Pentru a le rula, este necesară instalarea acestei extensii și configurarea unei conexiuni la instanța MongoDB (implicit `mongodb://localhost:27017`).
+Scripturile SQL acoperă:
+- Crearea tabelelor și definirea relațiilor.
+- Inserarea datelor de test.
+- Interogări simple și complexe.
+- Analiza proprietăților ACID.
+- Testarea nivelurilor de izolare.
+- Analiza replicării, distribuirii și a planurilor de execuție.
 
-Fiecare fișier poate fi executat direct din editorul VS Code prin apăsarea butonului **▶ Run Playground** din bara de titlu sau prin comanda din paleta de comenzi (`Ctrl+Shift+P` → *MongoDB: Run All Playground Blocks*).
+### 4.2. MongoDB NoSQL
 
-Toate operațiile se efectuează asupra bazei de date **`sales`**, care conține colecțiile `customers` și `orders`.
+Implementarea documentară utilizează colecții și documente BSON, prin încorporarea (*embedding*) și referințierea datelor, în funcție de relațiile dintre entități și necesitățile aplicației.
 
-### `CustomersSales.mongodb.js` — Inserarea clienților
+Baza de date utilizată este `music_store`, care conține colecții precum `locatii`, `categorii`, `clienti`, `furnizori`, `produse`, `angajati`, `recenzii`, `comenzi` și `servicii_reparatii`.
 
-Inserează un set de clienți în colecția `customers` utilizând operația `insertMany`. Fiecare document conține câmpuri precum: `customerId`, `firstName`, `lastName`, `email`, `phone`, `address` (câmp document înglobat cu `street`, `city`, `country`, `postalCode`), `registrationDate`, `totalOrders`, `totalSpent`, `preferredPaymentMethod`, `loyaltyPoints` și `isActive`.
+Scripturile MongoDB acoperă:
+- Definirea structurii colecțiilor.
+- Inserarea documentelor.
+- Interogări și operații de agregare.
+- Analiza proprietăților ACID.
+- Testarea consistenței și a nivelurilor de izolare.
+- Analiza mecanismelor de replicare și distribuire.
 
-### `OrdersInsertSales.mongodb.js` — Inserarea comenzilor
+## 5. Utilizarea MongoDB
 
-Citește primii trei clienți din colecția `customers` și generează câte două comenzi aleatorii pentru fiecare. Fiecare comandă conține un subset aleatoriu de produse dintr-un catalog predefinit (`Laptop`, `Mouse`, `Keyboard`, `Monitor`, `Webcam`), cu cantități și prețuri variabile. Valoarea totală este calculată dinamic. Documentele sunt inserate în colecția `orders` prin `insertOne`.
+### 5.1. Utilizarea Docker
 
-### `OrdersUpdateSales.mongodb.js` — Actualizarea comenzilor
+Mediul MongoDB este containerizat prin intermediul Docker Compose. Fișierul `docker-compose.yml` definește configurația instanței MongoDB, accesibilă local prin portul `27017`.
 
-Realizează două tipuri de actualizări:
+Containerul utilizat în proiect este `some-mongo`, iar baza de date este `music_store`.
 
-1. **Actualizare multiplă (`updateMany`)** — pentru clientul `CLT001`, actualizează toate comenzile asociate, setând câmpurile `discountPercentage` și `status` (`"Confirmed"`).
-2. **Actualizare selectivă cu filtre pe array (`updateOne` + `arrayFilters`)** — pentru clientul `CLT002`, adaugă un nou produs (`Gaming Headset`) în array-ul `products` al primei comenzi și actualizează prețul unui produs existent (`PROD002`) folosind operatorul pozițional filtrat `$[elem]`.
+**Pornirea mediului:**
 
-### `LookupSales.mongodb.js` — Interogări și agregări
+```bash
+docker compose -f "MongoDB (NoSql)/mongo/docker-compose.yml" up -d
+```
 
-Demonstrează utilizarea pipeline-ului de agregare MongoDB prin mai multe exemple:
+Pentru oprirea containerului:
 
-1. **`$lookup` simplu** — realizează o jonctiune (`join`) între colecțiile `orders` și `customers` pe câmpurile `customerId` / `_id`, echivalent cu un `JOIN` SQL.
-2. **`$match` + `$lookup` + `$project` + `$sort`** — filtrează clienții activi, calculează numărul de comenzi și valoarea totală a acestora, sortând rezultatele descrescător după valoare.
-3. **`$unwind` + `$group` + `$project` + `$sort`** — desfășoară array-ul `products` din comenzi, grupează după `productId` și calculează cantitatea medie și numărul total de apariții ale fiecărui produs în comenzi.
-4. **Creare view** — creează view-ul `sales` din colecția `orders`, folosind același pipeline de agregare pentru statistici pe produse.
+```bash
+docker stop some-mongo
+```
 
----
+### 5.2. Executarea scripturilor MongoDB Playground
+
+Fișierele `.mongodb.js` sunt scripturi MongoDB Playground, executate prin extensia **MongoDB for VS Code**.
+
+Pentru rulare:
+1. Instalați extensia MongoDB for VS Code.
+2. Configurați o conexiune la instanța locală MongoDB (`mongodb://localhost:27017`).
+3. Deschideți scriptul dorit.
+4. Selectați conexiunea corespunzătoare și executați scriptul folosind butonul **Run Playground**.
+
+Pentru selectarea bazei de date se utilizează:
+
+```javascript
+use("music_store");
+```
+
+### 5.3. Organizarea scripturilor MongoDB
+
+| Fișier | Descriere |
+|---|---|
+| `Schema_Mongo.mongodb.js` | Definirea și organizarea structurii colecțiilor. |
+| `Insert_data_mongo.mongodb.js` | Inserarea datelor de test în colecțiile bazei de date. |
+| `Interogari_Mongo_Comparative.mongodb.js` | Interogări și agregări utilizate în comparația cu Oracle SQL. |
+| `CAP_ACID.mongodb.js` | Experimente privind proprietățile ACID în MongoDB. |
+| `playground-1.mongodb.js` | Script de lucru și testare MongoDB Playground. |
+| `Replicare si distribuire.mongodb.js` | Verificarea configurației instanței, analiza colecțiilor, a planului de execuție și testarea opțiunilor `writeConcern`. |
+
+### 5.4. Operații CRUD și agregări
+
+Operațiile asupra documentelor MongoDB sunt realizate prin metode specifice:
+
+- **Create:** `insertOne()` și `insertMany()` pentru inserarea documentelor.
+- **Read:** `find()` și `aggregate()` pentru interogarea și prelucrarea datelor.
+- **Update:** `updateOne()` și `updateMany()` pentru modificarea documentelor.
+- **Delete:** `deleteOne()` și `deleteMany()` pentru ștergerea documentelor.
+
+Pipeline-urile de agregare permit realizarea unor operații complexe prin etape precum:
+- `$match` – filtrarea documentelor.
+- `$lookup` – asocierea datelor din colecții diferite, similară operației `JOIN` din SQL.
+- `$unwind` – separarea elementelor unui array.
+- `$group` – gruparea și calcularea valorilor agregate.
+- `$project` – selectarea și transformarea câmpurilor.
+- `$sort` – sortarea rezultatelor.
+
+## 6. Testare și evaluare comparativă
+
+Proiectul include experimente pentru următoarele aspecte:
+
+- **Modelarea datelor:** structură relațională versus structură documentară.
+- **Interogări:** operații simple, interogări complexe și agregări.
+- **Performanță:** măsurarea timpilor de execuție și compararea rezultatelor.
+- **ACID:** analiza atomicității, consistenței, izolării și durabilității.
+- **Isolation Levels:** investigarea comportamentului tranzacțiilor concurente.
+- **Replicare și distribuire:** analiza mecanismelor disponibile în Oracle și MongoDB și verificarea configurațiilor locale.
+
+Rezultatele experimentelor și reprezentările grafice sunt organizate în directorul `Results/`.
+
+## 7. Mediul de execuție
+
+Bazele de date au fost rulate local, în containere Docker:
+
+| Sistem | Container | Imagine | Port |
+|---|---|---|---|
+| MongoDB | `some-mongo` | `mongo` | 27017 |
+| Oracle | `oracle-db` | `gvenzl/oracle-xe` | 1521 |
+
+Ambele sisteme au fost utilizate în configurații locale de tip *standalone*. Mecanismele avansate de replicare și distribuire au fost analizate separat, ținând cont de limitările ediției Oracle XE și de configurația MongoDB utilizată.
+
+## 8. Documentație și rezultate
+
+- `Diagrame/` – diagramele modelelor de date Oracle și MongoDB.
+- `Embeddings/` – materiale și experimente asociate reprezentărilor vectoriale.
+- `Results/` – rezultate experimentale, grafice și comparații.
+- `Demonstratii video/` – demonstrații ale funcționalităților implementate.
+ [Interogari_Mongo_Replicare_Distribuire](Demonstratii video/Interogari_Mongo_Replicare_Distribuire.mp4)
+ [Interogari_Sql](C:\Users\Nati\Desktop\FMI\Anul III Sem 1\BD Vectors\Proiect_BD_Magazin_de_instrumente\Demonstratii video\Interogari_Sql.mp4)
+ [Replicare_Distribuire_Isolation_Levels](C:\Users\Nati\Desktop\FMI\Anul III Sem 1\BD Vectors\Proiect_BD_Magazin_de_instrumente\Demonstratii video\Replicare_Distirbuire_Isolation_Levels.mp4)
+ [Tabele & Cap_Acid](C:\Users\Nati\Desktop\FMI\Anul III Sem 1\BD Vectors\Proiect_BD_Magazin_de_instrumente\Demonstratii video\Tabele & CAP_ACID.mp4)
+
+
+## 9. Concluzie
+
+Proiectul evidențiază diferențele dintre bazele de date relaționale și cele documentare, atât la nivelul modelării și interogării datelor, cât și din perspectiva tranzacțiilor, performanței și scalabilității.
+
+Implementările Oracle SQL și MongoDB permit compararea practică a celor două abordări în cadrul aceleiași aplicații, evidențiind avantajele și limitările fiecărui sistem.
