@@ -180,11 +180,12 @@ Ambele sisteme au fost utilizate în configurații locale de tip *standalone*. M
 - `Diagrame/` – diagramele modelelor de date Oracle și MongoDB.
 - `Embeddings/` – materiale și experimente asociate reprezentărilor vectoriale.
 - `Results/` – rezultate experimentale, grafice și comparații.
-- `Demonstratii video/` – demonstrații ale funcționalităților implementate.
- [Interogari_Mongo_Replicare_Distribuire](Demonstratii video/Interogari_Mongo_Replicare_Distribuire.mp4)
- [Interogari_Sql](C:\Users\Nati\Desktop\FMI\Anul III Sem 1\BD Vectors\Proiect_BD_Magazin_de_instrumente\Demonstratii video\Interogari_Sql.mp4)
- [Replicare_Distribuire_Isolation_Levels](C:\Users\Nati\Desktop\FMI\Anul III Sem 1\BD Vectors\Proiect_BD_Magazin_de_instrumente\Demonstratii video\Replicare_Distirbuire_Isolation_Levels.mp4)
- [Tabele & Cap_Acid](C:\Users\Nati\Desktop\FMI\Anul III Sem 1\BD Vectors\Proiect_BD_Magazin_de_instrumente\Demonstratii video\Tabele & CAP_ACID.mp4)
+- `Demonstratii video/`
+
+- [Interogări MongoDB, replicare și distribuire](<Demonstratii video/Interogari_Mongo_Replicare_Distribuire.mp4>)
+- [Interogări Oracle SQL](<Demonstratii video/Interogari_Sql.mp4>)
+- [Replicare, distribuire și Isolation Levels](<Demonstratii video/Replicare_Distirbuire_Isolation_Levels.mp4>)
+- [Crearea tabelelor și proprietățile ACID](<Demonstratii video/Tabele & CAP_ACID.mp4>)
 
 
 ## 9. Concluzie
